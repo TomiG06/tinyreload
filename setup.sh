@@ -8,7 +8,7 @@ go mod tidy
 go build -ldflags="-s -w" -o build/tinyreload tinyreload.go
 
 echo "Creating symlink.."
-if [ -L "$LINKPATH" ] || [ -e "$LINK_PATH" ]; then
+if [ -L "$LINK_PATH" ] || [ -e "$LINK_PATH" ]; then
     sudo rm -f "$LINK_PATH"
 fi
 
