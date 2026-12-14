@@ -1,44 +1,73 @@
-## tinyreload
+<p align="center">   <img src="assets/gopher.png" width="160" alt="Go Gopher mascot"> </p>
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/TomiG06/clc)](https://goreportcard.com/report/github.com/TomiG06/tinyreload)
+<h1 align="center">tinyreload</h1>
 
-Tiny live-reload server for static sites. One small binary. No tooling, no config.
+<p align="center">   A tiny live-reload server for static sites, written in Go.   <br>   One small binary. No tooling. No configuration. </p>
 
-### Setup
-After you clone the repository run:
+
+## Overview
+
+`tinyreload` is a lightweight development server for static sites that automatically reloads your browser when files change.
+
+It supports CSS hot-reloading without a full page refresh, while other file changes trigger a regular browser reload.
+
+## Setup
+
+Clone the repository and run the setup script:
+
 ```bash
 ./setup.sh
 ```
 
-### Run
+## Usage
+
+Start the server:
+
 ```bash
 tinyreload -path path/to/static -addr :9090
-# then open http://localhost:9090
 ```
 
-### How it works
-- Serves files from `-path`
-- Injects `<script src="/tinyreload.js"></script>` into `.html`
-- Watches the directory; on change sends file URL via websocket
-- **CSS files**: Hot-reload without page refresh
-- **Other files**: Full page reload
+Then open [http://localhost:9090](http://localhost:9090).
 
-### Flags
-- `-path` (default `./`): directory to serve
-- `-addr` (default `:9090`): listen address
+## How it works
 
-### Features
-- **Hot CSS reload**: CSS changes update without page refresh
-- **Embedded assets**: JavaScript bundled into binary (no external files)
-- **Smart reloading**: Different behavior for CSS vs other files
-- **Directory redirects**: `/path/` → `/path/index.html`
-- **No-cache headers**: Prevents browser caching of HTML
-- **Recursive watching**: Monitors all subdirectories; ignores dotfiles
+- Serves static files from the specified `-path` directory.
+- Automatically injects `<script src="/tinyreload.js"></script>` into HTML files.
+- Watches the directory recursively for filesystem changes.
+- Notifies connected browsers of file changes over WebSocket.
+- **CSS files:** Reloaded without refreshing the page.
+- **Other files:** Trigger a full page reload.
 
-### NOTES:
-- If you are in VIM it has some problems with not ignoring some internal vim files 
+## Features
 
-## Maybe in the future
-- Add HMR for JavaScript modules
-- Add configurable ignore patterns
+- **CSS hot-reloading** – Updates stylesheets without a page refresh.
+- **Embedded assets** – JavaScript is bundled into the binary; no external runtime files required.
+- **Smart reloading** – Selects between CSS hot-reloading and full page reloads.
+- **Directory redirects** – Resolves directory requests to their `index.html`.
+- **No-cache headers** – Prevents browsers from serving stale HTML.
+- **Recursive watching** – Monitors subdirectories while ignoring dotfiles.
+
+## Configuration
+
+| Flag    | Default | Description          |
+| ------- | ------- | -------------------- |
+| `-path` | `./`    | Directory to serve   |
+| `-addr` | `:9090` | Address to listen on |
+
+## Known limitations
+
+- Some editor-generated files, particularly internal Vim files, may trigger unnecessary reloads. Ignore patterns are not configurable yet.
+
+## Planned features
+
+- JavaScript module HMR.
+- Configurable file ignore patterns.
+
+## Credits
+
+The Go Gopher was originally designed by Renée French.
+
+The mascot illustration used in this README is AI-generated and based on the Go Gopher character.
+
+The original Go Gopher artwork is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
