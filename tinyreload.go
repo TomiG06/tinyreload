@@ -172,9 +172,8 @@ func (th *TinyHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 // FUTURE: can use something like go-dotignore and support ignore configs
 
-//go:inline
 func ignore(name string) bool {
-	return name != "." && strings.HasPrefix(name, ".")
+	return name != "." && strings.HasPrefix(name, ".") || strings.Contains(name, "~")
 }
 
 func PathToURL(root string, path string) string {
@@ -281,9 +280,13 @@ func watcher(ch chan string, staticPath string) {
 	}
 }
 
-//go:inline
-func pathReloads(path string) bool {
-	return !strings.HasSuffix(path, ".css")
+func payloadReloads(payload string) bool {
+	for _, path := range strings.Split(payload, sep) {
+		if !strings.HasSuffix(path, ".css") {
+			return true
+		}
+	}
+	return false
 }
 
 // FUTURE: maybe send specific file that was changed (HMR)
@@ -293,7 +296,7 @@ func reload(ch chan string) {
 		n := connections.Broadcast([]byte(p))
 
 		// reload should close the connection so there is no point to remember it
-		if pathReloads(p) {
+		if payloadReloads(p) {
 			connections.Set(nil)
 		}
 
@@ -354,3 +357,4 @@ func main() {
 	mainLog.Printf("listening on http://localhost%s\n", *addr)
 	mainLog.Fatal(http.ListenAndServe(*addr, nil))
 }
+
