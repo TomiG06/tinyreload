@@ -1,15 +1,21 @@
 #!/bin/bash
+set -e
 
 LINK_PATH="/usr/local/bin/tinyreload"
+BUILD_DIR="build"
+BINARY="$BUILD_DIR/tinyreload"
 
 echo "Building binary..."
-mkdir -p build/
-go mod tidy
-go build -ldflags="-s -w" -o build/tinyreload tinyreload.go
+
+mkdir -p "$BUILD_DIR"
+
+go build -ldflags="-s -w" -o "$BINARY" .
 
 echo "Creating symlink.."
 if [ -L "$LINK_PATH" ] || [ -e "$LINK_PATH" ]; then
     sudo rm -f "$LINK_PATH"
 fi
 
-sudo ln -s $(pwd)/build/tinyreload "$LINK_PATH"
+sudo ln -s "$(pwd)/$BINARY" "$LINK_PATH"
+
+echo "Done!"
