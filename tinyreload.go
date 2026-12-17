@@ -357,4 +357,3 @@ func main() {
 	mainLog.Printf("listening on http://localhost%s\n", *addr)
 	mainLog.Fatal(http.ListenAndServe(*addr, nil))
 }
-
